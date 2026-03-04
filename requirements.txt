@@ -1,0 +1,7 @@
+XAMPP (Apache & MySQL)
+PHP >= 8.0
+MySQL
+Bootstrap 5 (via CDN)
+GSAP animation library (via CDN)
+AOS (Animate On Scroll) (via CDN)
+FontAwesome icons (via CDN)

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - AutoRent</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Shared Theme Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Dashboard Styles (sidebar, navbar, glassmorphism) -->
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- My Bookings Specific Styles -->
+    <link rel="stylesheet" href="css/my_bookings.css">
+</head>
+
+<body>
+    <!-- Background Animated Shapes -->
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar Navigation (mirrors dashboard.html) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="text-primary-gradient"><i class="fas fa-car-side me-2"></i>AutoRent</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="dashboard.html" class="sidebar-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="dashboard.html#browse" class="sidebar-link"><i class="fas fa-car"></i> Browse Cars</a>
+                    </li>
+                    <li><a href="my_bookings.html" class="sidebar-link active"><i class="fas fa-calendar-check"></i> My
+                            Bookings</a></li>
+                    <li><a href="payment_history.html" class="sidebar-link"><i class="fas fa-credit-card"></i> Payment
+                            History</a></li>
+                    <li><a href="profile.html" class="sidebar-link"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout-btn">
+                    <i class="fas fa-sign-out-alt me-2"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="nav-left">
+                    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                    <h5 class="mb-0 text-white fw-semibold"><i class="fas fa-calendar-check text-primary me-2"></i>My
+                        Bookings</h5>
+                </div>
+            </header>
+
+            <!-- Search + Filter Bar -->
+            <div class="bookings-toolbar mb-4" data-aos="fade-down">
+                <div class="row g-3 align-items-center">
+                    <div class="col-md-5">
+                        <div class="search-bar-bookings">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="bookingSearchInput"
+                                placeholder="Search by car name or transaction ID...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select glass-select" id="sortSelect">
+                            <option value="latest">Sort: Latest First</option>
+                            <option value="oldest">Sort: Oldest First</option>
+                            <option value="price_high">Sort: Price High to Low</option>
+                            <option value="price_low">Sort: Price Low to High</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <span class="text-white-50 small" id="bookingsCountLabel">Loading bookings...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Tabs -->
+            <div class="bookings-tabs mb-4" data-aos="fade-up" data-aos-delay="100">
+                <button class="tab-btn" data-tab="active">
+                    <i class="fas fa-circle-dot me-2"></i>Active
+                    <span class="tab-badge" id="badgeActive">0</span>
+                </button>
+                <button class="tab-btn" data-tab="completed">
+                    <i class="fas fa-flag-checkered me-2"></i>Completed
+                    <span class="tab-badge" id="badgeCompleted">0</span>
+                </button>
+                <button class="tab-btn" data-tab="cancelled">
+                    <i class="fas fa-ban me-2"></i>Cancelled
+                    <span class="tab-badge" id="badgeCancelled">0</span>
+                </button>
+                <button class="tab-btn active" data-tab="all">
+                    <i class="fas fa-list me-2"></i>All
+                    <span class="tab-badge" id="badgeAll">0</span>
+                </button>
+            </div>
+
+            <!-- Bookings Table Container -->
+            <div class="bookings-table-wrapper glass-card" data-aos="fade-up" data-aos-delay="150">
+                <div id="tableLoader" class="text-center py-5">
+                    <div class="spinner-border text-primary" style="width:3rem;height:3rem;" role="status"></div>
+                    <p class="text-white-50 mt-3">Fetching your bookings...</p>
+                </div>
+
+                <div id="noBookingsMsg" class="text-center py-5 d-none">
+                    <i class="fas fa-calendar-xmark text-white-50" style="font-size:4rem;"></i>
+                    <h5 class="text-white mt-3">No bookings found</h5>
+                    <p class="text-white-50">Try a different tab or search term.</p>
+                    <a href="dashboard.html" class="btn btn-glow mt-2">Browse Cars</a>
+                </div>
+
+                <div id="bookingsTableContainer" class="d-none">
+                    <div class="table-responsive">
+                        <table class="table bookings-table" id="bookingsTable">
+                            <thead>
+                                <tr>
+                                    <th>Car</th>
+                                    <th>Rental</th>
+                                    <th>Pick-up</th>
+                                    <th>Return</th>
+                                    <th>Amount</th>
+                                    <th>Transaction ID</th>
+                                    <th>Status</th>
+                                    <th>Payment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- View Booking Modal -->
+    <div class="modal fade" id="viewBookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content glass-modal">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title"><i class="fas fa-receipt text-primary me-2"></i>Booking Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="view-car-image-wrap mb-3" id="viewCarImageWrap">
+                                <i class="fas fa-car-side fa-5x text-white-50"></i>
+                            </div>
+                            <h4 id="viewCarName" class="text-white fw-bold">—</h4>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Booking ID</span>
+                                    <span class="detail-value font-monospace" id="viewBookingId">—</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Rental Type</span>
+                                    <span class="detail-value" id="viewRentalType">—</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Pick-up</span>
+                                    <span class="detail-value" id="viewStartDate">—</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Return</span>
+                                    <span class="detail-value" id="viewEndDate">—</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Total Amount</span>
+                                    <span class="detail-value text-primary fw-bold fs-5" id="viewTotalPrice">—</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Payment Status</span>
+                                    <span class="detail-value" id="viewPaymentStatus">—</span>
+                                </div>
+                                <div class="detail-item" style="grid-column: 1/-1;">
+                                    <span class="detail-label">Transaction ID</span>
+                                    <span class="detail-value font-monospace text-info" id="viewTxnId">—</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-outline-info" id="viewDownloadBtn"><i
+                            class="fas fa-download me-2"></i>Download Receipt</button>
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div class="modal fade" id="cancelConfirmModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content glass-modal text-center">
+                <div class="modal-body p-5">
+                    <i class="fas fa-triangle-exclamation text-warning" style="font-size:3.5rem;"></i>
+                    <h4 class="text-white mt-3 mb-2">Cancel Booking?</h4>
+                    <p class="text-white-50 mb-4">This action cannot be undone. A refund will be initiated.</p>
+                    <input type="hidden" id="cancelBookingIdInput">
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline-light w-100" data-bs-dismiss="modal">Keep It</button>
+                        <button class="btn btn-danger w-100" id="confirmCancelBtn">Yes, Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Notification -->
+    <div id="popupNotification" class="popup-notification d-none">
+        <i class="fas fa-circle-check me-2" id="popupIcon"></i>
+        <span id="popupText">Message here</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- My Bookings JS -->
+    <script src="js/my_bookings.js"></script>
+</body>
+
+</html>

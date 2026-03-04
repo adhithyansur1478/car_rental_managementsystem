@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div id="adminToast" class="admin-toast"></div>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <h2><i class="fas fa-car-side" style="margin-right:8px;"></i>AutoRent</h2>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin_dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="users.html"><i class="fas fa-users"></i> Users</a>
+                <a href="cars.html" class="active"><i class="fas fa-car"></i> Cars</a>
+                <a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a>
+                <a href="payments.html"><i class="fas fa-credit-card"></i> Payments</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="btn-logout" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <div class="admin-topbar">
+                <h4><i class="fas fa-car" style="color:#4361ee;margin-right:8px;"></i>Car Management</h4>
+                <span class="admin-badge" id="adminUserName">Admin</span>
+            </div>
+            <div class="admin-content">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h5>All Cars <span id="carCount"
+                                style="color:rgba(255,255,255,0.4);font-weight:400;margin-left:8px;font-size:0.8rem;"></span>
+                        </h5>
+                        <button class="btn-admin btn-primary" onclick="openAddModal()">
+                            <i class="fas fa-plus"></i> Add Car
+                        </button>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Car Name</th>
+                                    <th>Brand</th>
+                                    <th>Price/Day</th>
+                                    <th>Price/Hour</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="carsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align:center;padding:32px;color:rgba(255,255,255,0.3);">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Car Modal -->
+    <div class="admin-modal-overlay" id="carModal">
+        <div class="admin-modal">
+            <h4 id="carModalTitle"><i class="fas fa-car" style="color:#4361ee;margin-right:8px;"></i>Add New Car</h4>
+            <input type="hidden" id="carId">
+            <div class="form-group">
+                <label>Car Name</label>
+                <input type="text" id="carName" placeholder="e.g. Model S">
+            </div>
+            <div class="form-group">
+                <label>Brand</label>
+                <input type="text" id="carBrand" placeholder="e.g. Tesla">
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                    <label>Price Per Day (₹)</label>
+                    <input type="number" id="carPriceDay" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Price Per Hour (₹)</label>
+                    <input type="number" id="carPriceHour" placeholder="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Car Image</label>
+                <!-- File picker -->
+                <label for="carImageFile" id="imagePickerLabel" style="
+                    display:flex;flex-direction:column;align-items:center;justify-content:center;
+                    gap:10px;padding:20px;border:2px dashed rgba(67,97,238,0.4);border-radius:12px;
+                    cursor:pointer;transition:all 0.25s;background:rgba(67,97,238,0.05);
+                    min-height:90px;text-align:center;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size:1.8rem;color:#4361ee;"></i>
+                    <span style="font-size:0.82rem;color:rgba(255,255,255,0.5);">Click to select an image from your
+                        device</span>
+                    <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);">JPG, PNG, WEBP · Max 5MB</span>
+                </label>
+                <input type="file" id="carImageFile" accept="image/*" style="display:none;"
+                    onchange="previewCarImage(this)">
+                <!-- Preview -->
+                <div id="imagePreviewBox" style="display:none;margin-top:10px;position:relative;">
+                    <img id="imagePreviewImg" src="" alt="Preview"
+                        style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.1);">
+                    <button type="button" onclick="clearCarImage()"
+                        style="position:absolute;top:6px;right:6px;background:rgba(220,53,69,0.85);border:none;border-radius:50%;width:26px;height:26px;color:#fff;cursor:pointer;font-size:0.75rem;">✕</button>
+                </div>
+                <!-- Hidden field stores final web path after upload -->
+                <input type="hidden" id="carImage">
+            </div>
+            <div class="form-group" id="availabilityGroup" style="display:none;">
+                <label>Availability</label>
+                <select id="carAvailability">
+                    <option value="1">Available</option>
+                    <option value="0">Not Available</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-admin btn-outline" onclick="closeCarModal()">Cancel</button>
+                <button class="btn-admin btn-primary" id="carModalSubmit" onclick="submitCarForm()">Add Car</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirm Modal -->
+    <div class="admin-modal-overlay" id="deleteModal">
+        <div class="admin-modal" style="width:360px;">
+            <h4 style="color:#ff6b7a;"><i class="fas fa-exclamation-triangle" style="margin-right:8px;"></i>Delete Car
+            </h4>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.88rem;margin-bottom:20px;">Are you sure you want to delete
+                this car? This action cannot be undone.</p>
+            <input type="hidden" id="deleteCarId">
+            <div class="modal-actions">
+                <button class="btn-admin btn-outline"
+                    onclick="document.getElementById('deleteModal').classList.remove('show')">Cancel</button>
+                <button class="btn-admin btn-danger" onclick="confirmDelete()"><i class="fas fa-trash"></i>
+                    Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/cars.js"></script>
+</body>
+
+</html>

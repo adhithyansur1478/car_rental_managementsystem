@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div id="adminToast" class="admin-toast"></div>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <div class="sidebar-logo">
+                <h2><i class="fas fa-car-side" style="margin-right:8px;"></i>AutoRent</h2>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin_dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="users.html"><i class="fas fa-users"></i> Users</a>
+                <a href="cars.html"><i class="fas fa-car"></i> Cars</a>
+                <a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a>
+                <a href="payments.html" class="active"><i class="fas fa-credit-card"></i> Payments</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="btn-logout" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <div class="admin-topbar">
+                <h4><i class="fas fa-credit-card" style="color:#4361ee;margin-right:8px;"></i>Payment History</h4>
+                <span class="admin-badge" id="adminUserName">Admin</span>
+            </div>
+            <div class="admin-content">
+                <div class="table-card">
+                    <div class="table-header">
+                        <h5>All Payments <span id="paymentCount"
+                                style="color:rgba(255,255,255,0.4);font-weight:400;margin-left:8px;font-size:0.8rem;"></span>
+                        </h5>
+                        <div class="admin-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Search user, car or transaction..."
+                                oninput="filterPayments()">
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking #</th>
+                                    <th>User</th>
+                                    <th>Car</th>
+                                    <th>Amount</th>
+                                    <th>Transaction ID</th>
+                                    <th>Payment Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align:center;padding:32px;color:rgba(255,255,255,0.3);">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/payments.js"></script>
+</body>
+
+</html>

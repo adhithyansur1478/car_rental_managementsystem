@@ -1,0 +1,450 @@
+/* frontend/css/my_bookings.css */
+
+/* ===== Force full-width layout ===== */
+body,
+html {
+    overflow-x: hidden;
+}
+
+.main-content {
+    width: calc(100vw - 260px) !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+}
+
+.main-content>* {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+
+.bookings-table-wrapper,
+#bookingsTableContainer,
+.table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ===================== Toolbar ===================== */
+.bookings-toolbar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px 25px;
+    backdrop-filter: blur(10px);
+}
+
+.search-bar-bookings {
+    position: relative;
+}
+
+.search-bar-bookings i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.search-bar-bookings input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 11px 18px 11px 42px;
+    border-radius: 12px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.search-bar-bookings input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--primary-color, #4361ee);
+}
+
+.search-bar-bookings input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.glass-select {
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    padding: 11px 15px;
+    font-family: 'Inter', sans-serif;
+    backdrop-filter: blur(10px);
+}
+
+.glass-select option {
+    background: #111827;
+    color: #fff;
+}
+
+/* ===================== Tabs ===================== */
+.bookings-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.65);
+    border-radius: 30px;
+    padding: 9px 22px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.tab-btn:hover {
+    background: rgba(67, 97, 238, 0.2);
+    color: #fff;
+    border-color: rgba(67, 97, 238, 0.5);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.4);
+}
+
+.tab-badge {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 20px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+.tab-btn.active .tab-badge {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===================== Table ===================== */
+.bookings-table-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    min-height: 200px;
+    width: 100%;
+}
+
+.glass-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.bookings-table {
+    color: #fff;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    margin: 0;
+    width: 100%;
+}
+
+.bookings-table thead th {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+.bookings-table tbody tr {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.bookings-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.09);
+    transform: scale(1.005);
+}
+
+.bookings-table tbody td {
+    border: none;
+    padding: 14px 14px;
+    vertical-align: middle;
+    font-size: 0.88rem;
+}
+
+.bookings-table tbody tr td:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.bookings-table tbody tr td:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+/* Car thumbnail in table */
+.car-thumb {
+    width: 55px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.car-thumb-icon {
+    width: 55px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.car-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.car-cell-info h6 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.car-cell-info small {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.75rem;
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-active {
+    background: rgba(76, 201, 240, 0.15);
+    color: #4cc9f0;
+    border: 1px solid rgba(76, 201, 240, 0.3);
+}
+
+.status-confirmed {
+    background: rgba(67, 97, 238, 0.15);
+    color: #4361ee;
+    border: 1px solid rgba(67, 97, 238, 0.3);
+}
+
+.status-completed {
+    background: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.status-cancelled {
+    background: rgba(220, 53, 69, 0.15);
+    color: #dc3545;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.status-paid {
+    background: rgba(40, 167, 69, 0.15);
+    color: #28a745;
+    border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.15);
+    color: #ffc107;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* Action buttons */
+.action-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.btn-action {
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+}
+
+.btn-view {
+    border-color: rgba(76, 201, 240, 0.5);
+    color: #4cc9f0;
+    background: rgba(76, 201, 240, 0.08);
+}
+
+.btn-dl {
+    border-color: rgba(67, 97, 238, 0.5);
+    color: #7b9cff;
+    background: rgba(67, 97, 238, 0.08);
+}
+
+.btn-cancel {
+    border-color: rgba(220, 53, 69, 0.5);
+    color: #ff6b7a;
+    background: rgba(220, 53, 69, 0.08);
+}
+
+.btn-disabled {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.25);
+    background: transparent;
+    cursor: not-allowed;
+}
+
+/* ===================== Modals ===================== */
+.glass-modal {
+    background: rgba(10, 15, 30, 0.97) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 18px !important;
+    color: #fff;
+    backdrop-filter: blur(20px);
+}
+
+.view-car-image-wrap {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.view-car-image-wrap img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    max-height: 140px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.detail-label {
+    display: block;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ===================== Popup Notification ===================== */
+.popup-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(10, 20, 40, 0.95);
+    border: 1px solid rgba(67, 97, 238, 0.4);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    z-index: 9999;
+    max-width: 360px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s ease;
+}
+
+.popup-notification.success {
+    border-color: rgba(40, 167, 69, 0.5);
+}
+
+.popup-notification.error {
+    border-color: rgba(220, 53, 69, 0.5);
+}
+
+.popup-notification.warning {
+    border-color: rgba(255, 193, 7, 0.5);
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+    .bookings-tabs {
+        gap: 6px;
+    }
+
+    .tab-btn {
+        padding: 7px 14px;
+        font-size: 0.82rem;
+    }
+
+    .bookings-table thead {
+        display: none;
+    }
+
+    .bookings-table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .bookings-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        padding: 6px 2px;
+        font-size: 0.83rem;
+    }
+
+    .bookings-table tbody td::before {
+        content: attr(data-label);
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+
+    .action-btns {
+        flex-wrap: wrap;
+    }
+}

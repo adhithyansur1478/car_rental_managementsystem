@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AutoRent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+    <div class="bg-blob blob1"></div>
+    <div class="bg-blob blob2"></div>
+    <div id="adminToast" class="admin-toast"></div>
+
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-logo">
+                <h2><i class="fas fa-car-side" style="margin-right:8px;"></i>AutoRent</h2>
+                <span>Admin Panel</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin_dashboard.html" class="active"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a href="users.html"><i class="fas fa-users"></i> Users</a>
+                <a href="cars.html"><i class="fas fa-car"></i> Cars</a>
+                <a href="bookings.html"><i class="fas fa-calendar-check"></i> Bookings</a>
+                <a href="payments.html"><i class="fas fa-credit-card"></i> Payments</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="btn-logout" onclick="adminLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <div class="admin-topbar">
+                <h4><i class="fas fa-chart-pie" style="color:#4361ee;margin-right:8px;"></i>Dashboard Overview</h4>
+                <span class="admin-badge" id="adminUserName">Admin</span>
+            </div>
+
+            <div class="admin-content">
+                <!-- Stat Cards -->
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statUsers">—</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-car"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statCars">—</h3>
+                            <p>Total Cars</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statBookings">—</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statRevenue">—</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h5><i class="fas fa-chart-bar" style="color:#4361ee;margin-right:8px;"></i>Bookings per Month
+                        </h5>
+                        <canvas id="bookingsChart" height="220"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h5><i class="fas fa-chart-line" style="color:#28a745;margin-right:8px;"></i>Revenue per Month
+                        </h5>
+                        <canvas id="revenueChart" height="220"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        requireAdminAuth();
+        setAdminUser();
+
+        const chartDefaults = {
+            borderRadius: 6,
+            borderSkipped: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(15,15,26,0.95)',
+                    titleColor: '#7b9cff',
+                    bodyColor: '#fff',
+                    borderColor: 'rgba(67,97,238,0.3)',
+                    borderWidth: 1,
+                }
+            },
+            scales: {
+                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 11 } } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 11 } }, beginAtZero: true }
+            }
+        };
+
+        let bookChart, revChart;
+
+        function animateStat(id, target) {
+            const el = document.getElementById(id);
+            let cur = 0;
+            const step = Math.ceil(target / 40);
+            const t = setInterval(() => {
+                cur = Math.min(cur + step, target);
+                el.textContent = typeof target === 'number' && !Number.isInteger(target)
+                    ? '₹' + cur.toLocaleString('en-IN', { maximumFractionDigits: 0 })
+                    : cur.toLocaleString();
+                if (cur >= target) clearInterval(t);
+            }, 30);
+        }
+
+        fetch('../../backend/admin/get_dashboard_stats.php')
+            .then(r => r.json())
+            .then(d => {
+                if (d.status !== 'success') return;
+                animateStat('statUsers', d.total_users);
+                animateStat('statCars', d.total_cars);
+                animateStat('statBookings', d.total_bookings);
+                document.getElementById('statRevenue').textContent = '₹' + parseFloat(d.total_revenue).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+                const bLabels = d.monthly_bookings.map(x => x.month);
+                const bData = d.monthly_bookings.map(x => x.count);
+                const rLabels = d.monthly_revenue.map(x => x.month);
+                const rData = d.monthly_revenue.map(x => parseFloat(x.revenue));
+
+                bookChart = new Chart(document.getElementById('bookingsChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: bLabels,
+                        datasets: [{
+                            label: 'Bookings', data: bData,
+                            backgroundColor: 'rgba(67,97,238,0.65)', borderColor: '#4361ee', borderWidth: 2
+                        }]
+                    },
+                    options: chartDefaults
+                });
+
+                revChart = new Chart(document.getElementById('revenueChart'), {
+                    type: 'line',
+                    data: {
+                        labels: rLabels,
+                        datasets: [{
+                            label: 'Revenue', data: rData,
+                            borderColor: '#28a745', backgroundColor: 'rgba(40,167,69,0.1)',
+                            fill: true, tension: 0.4, pointBackgroundColor: '#28a745', pointRadius: 5
+                        }]
+                    },
+                    options: chartDefaults
+                });
+            })
+            .catch(() => showAdminToast('Failed to load dashboard stats', 'error'));
+    </script>
+</body>
+
+</html>

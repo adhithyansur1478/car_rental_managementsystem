@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRent | Premium Car Rental</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- CSS styles -->
+    <style>
+        :root {
+            --bg-color: #080b12;
+            --text-main: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --primary: #4361ee;
+            --primary-glow: rgba(67, 97, 238, 0.4);
+            --accent: #4cc9f0;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Abstract Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            100% {
+                transform: translateY(30px) scale(1.1);
+            }
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 11, 18, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* Dropdown Login Container */
+        .login-container {
+            position: relative;
+        }
+
+        .btn-login-main {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px var(--primary-glow);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px var(--primary-glow);
+        }
+
+        .login-dropdown {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: rgba(15, 20, 35, 0.95);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 10px;
+            width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-container.active .login-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .dropdown-item i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            width: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--glass-bg);
+            padding-left: 20px;
+        }
+
+        .dropdown-item:hover i {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 8%;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 10;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--primary-glow);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 900;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #ffffff, #8ca5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        /* Inline car image */
+        .ultimate-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero-car {
+            height: clamp(60px, 9vw, 90px);
+            /* Small inline height */
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+            animation: flyInRight 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateX(100vw);
+            mix-blend-mode: screen;
+        }
+
+        @keyframes flyInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(100vw);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            border-top: 1px solid var(--glass-border);
+            padding-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .stat-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-row {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            nav {
+                padding: 20px 5%;
+            }
+
+            .hero {
+                padding-top: 120px;
+            }
+
+            .hero-car {
+                display: none;
+            }
+
+            /* Hide the tiny car on very small screens to prevent layout breaks */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background FX -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <i class="fas fa-car-side"></i> AutoRent
+        </a>
+
+        <div class="login-container" id="loginContainer">
+            <button class="btn-login-main" onclick="toggleDropdown()">
+                <i class="fas fa-user-circle"></i> Login Portal <i class="fas fa-chevron-down"
+                    style="font-size:0.8rem; margin-left: 4px;"></i>
+            </button>
+            <div class="login-dropdown">
+                <a href="frontend/login.html" class="dropdown-item">
+                    <i class="fas fa-user"></i>
+                    <div>
+                        <div style="font-size:1rem;">Customer</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Book your drive</div>
+                    </div>
+                </a>
+                <a href="frontend/admin/admin_login.html" class="dropdown-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <div style="font-size:1rem;">Admin</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">System management</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="overflow-x: hidden;">
+        <div class="hero-content">
+            <div class="badge" data-aos="fade-down" data-aos-delay="100">
+                <i class="fas fa-star" style="margin-right:8px; color:#ffdd00;"></i> #1 Premium Car Rental
+            </div>
+
+            <h1 data-aos="fade-up" data-aos-delay="200">
+                Experience the
+                <br />
+                <div class="ultimate-row">
+                    Ultimate <img src="frontend/images/hero_car_black.png" alt="Luxury Car" class="hero-car">
+                </div>
+                Drive Today.
+            </h1>
+
+            <p data-aos="fade-up" data-aos-delay="300">
+                Unlock unmatched luxury and performance. Seamlessly book premium vehicles for business, leisure, or your
+                next grand adventure.
+            </p>
+
+            <div class="stats-row" data-aos="fade-up" data-aos-delay="500">
+                <div class="stat-item">
+                    <i class="fas fa-car stat-icon"></i>
+                    <div class="stat-num">50+</div>
+                    <div class="stat-label">Premium Cars</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users-cog stat-icon"></i>
+                    <div class="stat-num">10k+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-shield-check stat-icon"></i>
+                    <div class="stat-num">100%</div>
+                    <div class="stat-label">Secure Booking</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init scroll animations
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        // Dropdown toggle logic
+        const loginContainer = document.getElementById('loginContainer');
+
+        function toggleDropdown() {
+            loginContainer.classList.toggle('active');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!loginContainer.contains(e.target)) {
+                loginContainer.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
