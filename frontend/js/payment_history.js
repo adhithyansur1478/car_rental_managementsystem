@@ -1,6 +1,15 @@
 /* frontend/js/payment_history.js */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Protect Page & Get User
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+        window.location.href = "login.html";
+        return;
+    }
+    const user = JSON.parse(userStr);
+    const userId = user.id;
+
     AOS.init({ once: true, duration: 600 });
 
     // Sidebar toggle
@@ -25,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===========================
     function fetchPayments() {
         showLoader(true);
-        fetch('../backend/api/get_payment_history.php?user_id=1')
+        fetch(`../backend/api/get_payment_history.php?user_id=${userId}`)
             .then(res => res.json())
             .then(data => {
                 showLoader(false);
@@ -291,6 +300,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // Listeners
     document.getElementById('phSearchInput').addEventListener('input', applyFilter);
     document.getElementById('phFilterSelect').addEventListener('change', applyFilter);
+
+    // Logout Functionality
+    const btnGlow = document.querySelector('.btn-glow');
+    if (btnGlow) {
+        btnGlow.addEventListener('click', function (e) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            let ripple = document.createElement('span');
+            ripple.style.cssText = `position:absolute; background:rgba(255,255,255,0.4); border-radius:50%; transform:scale(0); animation:ripple 0.6s linear; pointer-events:none; width:100px; height:100px; margin-top:-50px; margin-left:-50px; left:${x}px; top:${y}px;`;
+            this.appendChild(ripple);
+            setTimeout(() => {
+                ripple.remove();
+                localStorage.removeItem("user");
+                window.location.href = "login.html";
+            }, 600);
+        });
+    }
 
     // Kick off
     fetchPayments();

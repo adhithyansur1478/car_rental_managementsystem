@@ -1,6 +1,19 @@
 /* frontend/js/profile.js */
 
+// Global User State
+let currentUser = null;
+let currentUserId = null;
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Protect Page & Get User
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+        window.location.href = "login.html";
+        return;
+    }
+    currentUser = JSON.parse(userStr);
+    currentUserId = currentUser.id;
+
     AOS.init({ once: true, duration: 600 });
 
     // Sidebar toggle
@@ -14,6 +27,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Logout Functionality
+    const btnGlow = document.querySelector('.btn-glow');
+    if (btnGlow) {
+        btnGlow.addEventListener('click', function (e) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            let ripple = document.createElement('span');
+            ripple.style.cssText = `position:absolute; background:rgba(255,255,255,0.4); border-radius:50%; transform:scale(0); animation:ripple 0.6s linear; pointer-events:none; width:100px; height:100px; margin-top:-50px; margin-left:-50px; left:${x}px; top:${y}px;`;
+            this.appendChild(ripple);
+            setTimeout(() => {
+                ripple.remove();
+                localStorage.removeItem("user");
+                window.location.href = "login.html";
+            }, 600);
+        });
+    }
+
     loadProfile();
 });
 
@@ -21,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Load Profile
 // ===========================
 function loadProfile() {
-    fetch('../backend/api/get_profile.php?user_id=1')
+    fetch(`../backend/api/get_profile.php?user_id=${currentUserId}`)
         .then(r => r.json())
         .then(data => {
             if (data.status === 'success') {
@@ -104,7 +134,7 @@ function saveProfile() {
     fetch('../backend/api/update_profile.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: 1, name, phone })
+        body: JSON.stringify({ user_id: currentUserId, name, phone })
     })
         .then(r => r.json())
         .then(data => {
@@ -148,7 +178,7 @@ function changePassword() {
     fetch('../backend/api/change_password.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ user_id: 1, current_password: currentPwd, new_password: newPwd })
+        body: JSON.stringify({ user_id: currentUserId, current_password: currentPwd, new_password: newPwd })
     })
         .then(r => r.json())
         .then(data => {

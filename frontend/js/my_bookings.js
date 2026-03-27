@@ -2,6 +2,15 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Protect Page & Get User
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+        window.location.href = "login.html";
+        return;
+    }
+    const user = JSON.parse(userStr);
+    const userId = user.id;
+
     // ===================================================
     // Init
     // ===================================================
@@ -33,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===================================================
     function fetchBookings() {
         showLoader(true);
-        fetch('../backend/api/get_user_bookings.php?user_id=1')
+        fetch(`../backend/api/get_user_bookings.php?user_id=${userId}`)
             .then(res => res.json())
             .then(data => {
                 showLoader(false);
@@ -441,6 +450,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById('bookingSearchInput').addEventListener('input', applyFiltersAndRender);
     document.getElementById('sortSelect').addEventListener('change', applyFiltersAndRender);
+
+    // Logout Functionality
+    const btnGlow = document.querySelector('.btn-glow');
+    if (btnGlow) {
+        btnGlow.addEventListener('click', function (e) {
+            let x = e.clientX - e.target.getBoundingClientRect().left;
+            let y = e.clientY - e.target.getBoundingClientRect().top;
+            let ripple = document.createElement('span');
+            ripple.style.cssText = `position:absolute; background:rgba(255,255,255,0.4); border-radius:50%; transform:scale(0); animation:ripple 0.6s linear; pointer-events:none; width:100px; height:100px; margin-top:-50px; margin-left:-50px; left:${x}px; top:${y}px;`;
+            this.appendChild(ripple);
+            setTimeout(() => {
+                ripple.remove();
+                localStorage.removeItem("user");
+                window.location.href = "login.html";
+            }, 600);
+        });
+    }
 
     // ===================================================
     // Kick off

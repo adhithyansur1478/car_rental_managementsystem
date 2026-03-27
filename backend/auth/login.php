@@ -21,7 +21,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user && password_verify($password, $user['password'])) {
             // Success
             // Usually session start and setting happens here, skipped for brevity in dummy dashboard context unless needed
-            echo json_encode(['status' => 'success', 'message' => 'Login successful! Redirecting...']);
+            echo json_encode([
+                'status' => 'success', 
+                'message' => 'Login successful! Redirecting...',
+                'user' => [
+                    'id' => $user['id'],
+                    'name' => $user['name'],
+                    'email' => $user['email']
+                ]
+            ]);
         } else {
             // Failure
             echo json_encode(['status' => 'error', 'message' => 'Invalid email or password.']);

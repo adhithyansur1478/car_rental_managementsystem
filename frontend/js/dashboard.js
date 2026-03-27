@@ -2,6 +2,15 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // Protect Page & Get User
+    const userStr = localStorage.getItem("user");
+    if (!userStr) {
+        window.location.href = "login.html";
+        return;
+    }
+    const user = JSON.parse(userStr);
+    const userId = user.id;
+
     // 1. Sidebar Toggle Logic for Mobile
     const menuToggle = document.getElementById('menuToggle');
     const sidebar = document.getElementById('sidebar');
@@ -90,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Fetch Dashboard Stats & Recent Activity
     // ==========================================
     function fetchDashboardStats() {
-        fetch('../backend/api/get_dashboard_stats.php?user_id=1')
+        fetch(`../backend/api/get_dashboard_stats.php?user_id=${userId}`)
             .then(res => res.json())
             .then(data => {
                 if (data.status === 'success') {
@@ -328,7 +337,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // Dummy payment processing
     if (payNowBtn) {
         payNowBtn.addEventListener('click', () => {
-            const userId = 1; // Dummy user ID
 
             // Detect selected payment method by which radio is checked
             const radios = document.querySelectorAll('input[name="paymentMethod"]');
@@ -486,7 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fetchDashboardStats();
     triggerHomeAnimations();
 
-    // 4. Logout Ripple Effect
+    // 4. Logout Ripple Effect & Functionality
     const btnGlow = document.querySelector('.btn-glow');
     if (btnGlow) {
         btnGlow.addEventListener('click', function (e) {
@@ -496,7 +504,11 @@ document.addEventListener("DOMContentLoaded", () => {
             let ripple = document.createElement('span');
             ripple.style.cssText = `position:absolute; background:rgba(255,255,255,0.4); border-radius:50%; transform:scale(0); animation:ripple 0.6s linear; pointer-events:none; width:100px; height:100px; margin-top:-50px; margin-left:-50px; left:${x}px; top:${y}px;`;
             this.appendChild(ripple);
-            setTimeout(() => ripple.remove(), 600);
+            setTimeout(() => {
+                ripple.remove();
+                localStorage.removeItem("user");
+                window.location.href = "login.html";
+            }, 600);
         });
     }
 });

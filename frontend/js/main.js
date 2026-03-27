@@ -140,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .then(data => {
                 if (data.status === 'success') {
                     showToast(data.message, true);
+                    localStorage.setItem('user', JSON.stringify(data.user));
                     setTimeout(() => {
                         window.location.href = 'dashboard.html';
                     }, 1000);
